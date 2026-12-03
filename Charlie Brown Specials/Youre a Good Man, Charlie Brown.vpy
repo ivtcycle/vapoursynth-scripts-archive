@@ -14,7 +14,7 @@ backward_vec2 = core.mv.Analyse(super, isb = True, delta = 2, overlap=4)
 backward_vec1 = core.mv.Analyse(super, isb = True, delta = 1, overlap=4)
 forward_vec1 = core.mv.Analyse(super, isb = False, delta = 1, overlap=4)
 forward_vec2 = core.mv.Analyse(super, isb = False, delta = 2, overlap=4)
-video = core.mv.Degrain2(src, super,backward_vec1,forward_vec1,backward_vec2,forward_vec2,thsad=400)#Temporal Degrain
+src = core.mv.Degrain2(src, super,backward_vec1,forward_vec1,backward_vec2,forward_vec2,thsad=400)#Temporal Degrain
 src = core.dedot.Dedot(src)
 src = haf.Deblock_QED(src, quant1=25, quant2=26, aOff1=1, bOff1=2, aOff2=1, bOff2=2, uv=3)
 src = haf.santiag(src)

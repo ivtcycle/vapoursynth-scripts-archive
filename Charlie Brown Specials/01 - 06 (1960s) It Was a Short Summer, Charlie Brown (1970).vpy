@@ -16,6 +16,8 @@ src = core.fh.FieldHint(clip=src, tff=1, matches='cccnncccnncccnncccnncccnncccnn
 section0 = src[0:]
 src = core.std.Splice(mismatch=True, clips=[section0,])
 
+#VFR timestamps
+
 dec0 = core.std.SelectEvery(clip=src[0:40], cycle=5, offsets=[1,2,3,4,])
 dec40 = core.std.SelectEvery(clip=src[40:45], cycle=5, offsets=[1,2,3,])
 dec45 = core.std.SelectEvery(clip=src[45:8660], cycle=5, offsets=[0,1,2,3,])

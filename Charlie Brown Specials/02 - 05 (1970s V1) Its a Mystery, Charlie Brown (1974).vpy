@@ -12,7 +12,7 @@ backward_vec2 = core.mv.Analyse(super, isb = True, delta = 2, overlap=4)
 backward_vec1 = core.mv.Analyse(super, isb = True, delta = 1, overlap=4)
 forward_vec1 = core.mv.Analyse(super, isb = False, delta = 1, overlap=4)
 forward_vec2 = core.mv.Analyse(super, isb = False, delta = 2, overlap=4)
-video = core.mv.Degrain2(src, super,backward_vec1,forward_vec1,backward_vec2,forward_vec2,thsad=400)#Temporal Degrain
+src = core.mv.Degrain2(src, super,backward_vec1,forward_vec1,backward_vec2,forward_vec2,thsad=400)#Temporal Degrain
 src = haf.daa(src)##AA+contra-sharpening
 src = core.fft3dfilter.FFT3DFilter(src,sigma=1.5)
 src = core.placebo.Deband(src, grain=2, iterations=2)
